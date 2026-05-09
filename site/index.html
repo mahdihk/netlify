@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netlify Frontend + VPS Proxy</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Netlify Static Frontend</p>
+        <h1>فرانت روی Netlify، درخواست‌های API روی VPS</h1>
+        <p>
+          این پروژه مسیرهای مشخص مثل <code>/api/*</code> را از دامنه Netlify دریافت می‌کند و
+          پشت‌صحنه به آدرس و پورت VPS شما rewrite می‌کند؛ URL کاربر در مرورگر تغییر نمی‌کند.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <div>
+            <h2>مسیرهای Proxy فعال</h2>
+            <p>فقط prefix عمومی در مرورگر نمایش داده می‌شود؛ مقصد VPS در Environment Variable تنظیم شده است.</p>
+          </div>
+          <span id="configStatus" class="badge">در حال خواندن...</span>
+        </div>
+        <div id="routes" class="routes"></div>
+      </section>
+
+      <section class="card tester-card">
+        <h2>تست درخواست</h2>
+
+        <div class="grid two">
+          <label>
+            مسیر Proxy
+            <select id="routeSelect"></select>
+          </label>
+          <label>
+            Method
+            <select id="method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>PATCH</option>
+              <option>DELETE</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Endpoint روی همین دامنه Netlify
+          <input id="endpoint" type="text" spellcheck="false" placeholder="/api/health" />
+        </label>
+
+        <label>
+          Body برای POST/PUT/PATCH/DELETE
+          <textarea id="body" rows="7" spellcheck="false">{
+  "message": "hello from Netlify frontend",
+  "time": "auto"
+}</textarea>
+        </label>
+
+        <div class="actions">
+          <button id="sendBtn" type="button">ارسال درخواست</button>
+          <button id="healthBtn" class="secondary" type="button">تست health</button>
+          <button id="echoBtn" class="secondary" type="button">تست POST echo</button>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-box">
+            <h3>Request</h3>
+            <pre id="requestOut">هنوز درخواستی ارسال نشده است.</pre>
+          </div>
+          <div class="result-box">
+            <h3>Response</h3>
+            <pre id="responseOut">هنوز پاسخی دریافت نشده است.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice">
+        <strong>نکته:</strong>
+        اگر این صفحه روی <code>https://your-site.netlify.app</code> باشد و endpoint را
+        <code>/api/health</code> بزنید، مرورگر فقط همین دامنه Netlify را می‌بیند؛ Netlify پشت‌صحنه
+        درخواست را به VPS شما می‌فرستد.
+      </section>
+    </main>
+
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

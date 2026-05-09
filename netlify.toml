@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Optional: `netlify dev` will run the same local proxy server that `npm run dev` uses.
+[dev]
+  command = "node scripts/dev-server.mjs --port 5173"
+  targetPort = 5173
+  port = 8888
+  publish = "dist"
+  framework = "#custom"

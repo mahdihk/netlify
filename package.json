@@ -1,0 +1,25 @@
+{
+  "name": "netlify-vps-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Netlify frontend with HTTP(S) reverse-proxy rewrites to a VPS.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "dev": "node scripts/dev-server.mjs --port 5173",
+    "preview": "node scripts/dev-server.mjs --dist --port 4173",
+    "serve:mock-vps": "node server-example/simple-vps-api.mjs"
+  },
+  "keywords": [
+    "netlify",
+    "proxy",
+    "rewrite",
+    "vps",
+    "static-frontend"
+  ],
+  "license": "MIT"
+}
